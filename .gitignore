@@ -1,0 +1,20 @@
+# Local development and intermediate work
+node_modules/
+dist/
+work/
+style.css
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+
+# Unused source/scratch media
+Image_Kai.jpeg
+image.png
+building.png
+public/assets/artwork/
+public/assets/front.png
+public/assets/card-acrylic-front-transparent.png
+public/assets/card-acrylic-back-transparent.png
