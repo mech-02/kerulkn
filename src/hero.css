@@ -70,9 +70,9 @@ html,body{min-height:100%;overflow-x:clip}.workspace{height:100svh;min-height:0;
 /* Scroll transition (Home -> About) & Blue/Yellow About Section */
 html{scroll-behavior:smooth}
 .page-shell{transition:background-color .45s ease;overflow-x:clip}
-.name-first,.name-last{will-change:transform,opacity;transition:transform .08s linear,opacity .12s linear}
-.name-first{transform:translate3d(calc(var(--scroll-p,0) * -28vw),0,0);opacity:calc(1 - var(--scroll-p,0) * 1.1)}
-.name-last{transform:translate3d(calc(var(--scroll-p,0) * 28vw),0,0);opacity:calc(1 - var(--scroll-p,0) * 1.1)}
+.name-first,.name-last{display:inline-block;will-change:transform,opacity;transition:transform .08s linear,opacity .12s linear}
+.name-first{transform:translate3d(calc(var(--scroll-p,0) * -42vw),0,0);opacity:calc(1 - var(--scroll-p,0) * 1.05)}
+.name-last{transform:translate3d(calc(var(--scroll-p,0) * 42vw),0,0);opacity:calc(1 - var(--scroll-p,0) * 1.05)}
 .floating-nav>button.nav-home{background:var(--blue);color:var(--paper)}
 
 .about-section{position:relative;min-height:100svh;padding:96px 0 130px;background:linear-gradient(180deg,transparent 0%,#FFE14D 18%,#FFD52E 60%,#2454F4 100%);color:var(--ink);overflow:hidden}
@@ -146,12 +146,10 @@ html{scroll-behavior:smooth}
 .drift-sub{margin:0;max-width:42ch;font-size:15px;line-height:1.6;color:rgb(255 248 234 / .86)}
 
 .drift-wall{display:flex;flex-direction:column;gap:24px}
-.drift-lane{overflow:hidden;padding:6px 0}
-.drift-track{display:flex;gap:18px;width:max-content;will-change:transform;animation:drift-left var(--drift-duration,46s) linear infinite}
-.drift-lane.is-right .drift-track{animation-name:drift-right}
-.drift-lane:hover .drift-track{animation-play-state:paused}
-@keyframes drift-left{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(-50%,0,0)}}
-@keyframes drift-right{0%{transform:translate3d(-50%,0,0)}100%{transform:translate3d(0,0,0)}}
+.drift-lane{overflow-x:auto;padding:8px 0;cursor:grab;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.drift-lane::-webkit-scrollbar{display:none}
+.drift-lane:active{cursor:grabbing}
+.drift-track-interactive{display:flex;gap:24px;width:max-content;padding:0 24px}
 
 .drift-card{flex:0 0 auto;width:clamp(240px,24vw,340px);display:flex;flex-direction:column;align-items:center;gap:12px;padding:0;background:transparent;border:0;box-shadow:none;transition:transform .25s cubic-bezier(.22,1,.36,1);overflow:visible;color:var(--paper)}
 .drift-card:hover{transform:translateY(-8px) scale(1.04)}
@@ -320,6 +318,10 @@ html{scroll-behavior:smooth}
   .journey-story-card h3{font-size:1.1rem;margin-bottom:4px}
   .journey-story-card p{margin-bottom:10px;font-size:12.5px;line-height:1.45}
 }
+
+/* Protect portfolio images from casual drag, selection, and iOS long-press save */
+img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.drift-card img,.app-phone-frame img,.card-face img{pointer-events:none}
 
 .arrow-icon{width:18px;height:18px;flex:none;display:inline-block}
 .floating-nav .arrow-icon{width:15px;height:15px}

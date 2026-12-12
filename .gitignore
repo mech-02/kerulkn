@@ -1,6 +1,7 @@
 # Local development and intermediate work
 node_modules/
 dist/
+promo-video/
 work/
 style.css
 .env

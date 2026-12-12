@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const ARTWORKS = [
   { id: 'art-1', src: '/assets/art-only/art-1.png', label: 'Negeri Sembilan Heritage' },
@@ -10,11 +10,17 @@ const ARTWORKS = [
 ];
 
 /**
- * Artwork showcase featuring a dedicated MASkargo Money Packet (2025) spotlight
- * and a single-row horizontal showcase of transparent doodle PNGs.
+ * Single-row horizontal Artwork showcase with continuous smooth auto-sliding,
+ * manual mouse drag & touch swipe, and click-to-inspect lightbox.
  */
 export function DriftWallSection({ sectionRef }) {
   const [selected, setSelected] = useState(null);
+  const laneRef = useRef(null);
+  const pausedRef = useRef(false);
+  const draggingRef = useRef(false);
+  const draggedDistRef = useRef(0);
+  const startXRef = useRef(0);
+  const startScrollRef = useRef(0);
 
   useEffect(() => {
     if (!selected) return;
@@ -24,6 +30,57 @@ export function DriftWallSection({ sectionRef }) {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [selected]);
+
+  // Continuous smooth horizontal auto-slide + seamless infinite loop
+  useEffect(() => {
+    const lane = laneRef.current;
+    if (!lane) return;
+    let raf = 0;
+    let last = performance.now();
+
+    const step = (now) => {
+      raf = 0;
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+
+      if (!pausedRef.current && !draggingRef.current && !document.hidden) {
+        const half = lane.scrollWidth / 2;
+        if (half > 0) {
+          lane.scrollLeft += 58 * dt;
+          if (lane.scrollLeft >= half) {
+            lane.scrollLeft -= half;
+          }
+        }
+      }
+      raf = requestAnimationFrame(step);
+    };
+
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
+  const onPointerDown = (event) => {
+    const lane = laneRef.current;
+    if (!lane || event.pointerType === 'touch') return;
+    draggingRef.current = true;
+    draggedDistRef.current = 0;
+    startXRef.current = event.clientX;
+    startScrollRef.current = lane.scrollLeft;
+    lane.setPointerCapture?.(event.pointerId);
+  };
+
+  const onPointerMove = (event) => {
+    if (!draggingRef.current || !laneRef.current) return;
+    const dx = event.clientX - startXRef.current;
+    draggedDistRef.current = Math.max(draggedDistRef.current, Math.abs(dx));
+    laneRef.current.scrollLeft = startScrollRef.current - dx;
+  };
+
+  const onPointerUp = (event) => {
+    if (!draggingRef.current) return;
+    draggingRef.current = false;
+    laneRef.current?.releasePointerCapture?.(event.pointerId);
+  };
 
   const loop = [...ARTWORKS, ...ARTWORKS];
 
@@ -42,14 +99,28 @@ export function DriftWallSection({ sectionRef }) {
           </h2>
         </div>
         <p className="drift-sub">
-          Original doodle illustrations, character pieces, and commercial
-          commissions. Hover to pause, click any piece to inspect.
+          Original doodle illustrations &amp; character pieces. Drag or swipe to
+          slide, or click any piece to inspect.
         </p>
       </div>
 
       <div className="drift-wall">
-        <div className="drift-lane is-left">
-          <div className="drift-track" style={{ '--drift-duration': '36s' }}>
+        <div
+          ref={laneRef}
+          className="drift-lane"
+          onMouseEnter={() => {
+            pausedRef.current = true;
+          }}
+          onMouseLeave={() => {
+            pausedRef.current = false;
+            draggingRef.current = false;
+          }}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+        >
+          <div className="drift-track-interactive">
             {loop.map((art, i) => (
               <button
                 key={`${art.id}-${i}`}
@@ -58,11 +129,14 @@ export function DriftWallSection({ sectionRef }) {
                 aria-label={`Inspect ${art.label}`}
                 aria-hidden={i >= ARTWORKS.length}
                 tabIndex={i >= ARTWORKS.length ? -1 : 0}
-                onClick={() => setSelected(art)}
+                onClick={() => {
+                  if (draggedDistRef.current < 8) setSelected(art);
+                }}
               >
                 <img
                   src={art.src}
                   alt={art.label}
+                  draggable={false}
                   loading="lazy"
                   decoding="async"
                 />
@@ -90,10 +164,10 @@ export function DriftWallSection({ sectionRef }) {
             >
               ×
             </button>
-            <img src={selected.src} alt={selected.label} />
+            <img src={selected.src} alt={selected.label} draggable={false} />
             <div className="drift-lightbox-meta">
               <span>{selected.label}</span>
-              <small>{selected.meta || 'Original Artwork · Kai'}</small>
+              <small>Original Artwork · Kai</small>
             </div>
           </div>
         </div>

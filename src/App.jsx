@@ -30,6 +30,22 @@ export default function App() {
 
   useWorkspaceScene(stageRef, canvasRef, ringRef);
 
+  // Prevent casual image saving, dragging, and right-click context menu on images/canvases
+  useEffect(() => {
+    const blockMediaAction = (event) => {
+      const target = event.target;
+      if (target instanceof HTMLElement && target.closest('img, canvas, .drift-card, .app-phone-frame, .rb-halftone-frame')) {
+        event.preventDefault();
+      }
+    };
+    document.addEventListener('contextmenu', blockMediaAction);
+    document.addEventListener('dragstart', blockMediaAction);
+    return () => {
+      document.removeEventListener('contextmenu', blockMediaAction);
+      document.removeEventListener('dragstart', blockMediaAction);
+    };
+  }, []);
+
   useEffect(() => {
     let raf = 0;
     const updateScroll = () => {
