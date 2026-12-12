@@ -148,7 +148,17 @@ export default function App() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Work with me <span aria-hidden="true">↗</span>
+                    Work with me{' '}
+                    <svg className="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M7 17L17 7M9 7h8v8"
+                      />
+                    </svg>
                   </a>
                 </Magnet>
                 <span className="intro-note">Let’s turn that idea into something.</span>
@@ -232,7 +242,17 @@ export default function App() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Work with me <span aria-hidden="true">↗</span>
+            Work with me{' '}
+            <svg className="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M7 17L17 7M9 7h8v8"
+              />
+            </svg>
           </a>
         </Magnet>
       </nav>

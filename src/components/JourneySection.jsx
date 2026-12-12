@@ -281,7 +281,17 @@ export function JourneySection({ sectionRef }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              WhatsApp Me <span aria-hidden="true">↗</span>
+              WhatsApp Me{' '}
+              <svg className="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M7 17L17 7M9 7h8v8"
+                />
+              </svg>
             </a>
             <a
               className="finale-linkedin-btn"
@@ -289,7 +299,17 @@ export function JourneySection({ sectionRef }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              LinkedIn <span aria-hidden="true">↗</span>
+              LinkedIn{' '}
+              <svg className="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M7 17L17 7M9 7h8v8"
+                />
+              </svg>
             </a>
             <button
               type="button"

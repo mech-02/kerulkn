@@ -307,15 +307,23 @@ html{scroll-behavior:smooth}
 .journey-step-dots button.is-active{background:var(--yellow);box-shadow:2px 2px 0 var(--ink)}
 
 @media(max-width:900px){
-  .journey-container{width:calc(100% - 40px);gap:14px}
-  .journey-split{grid-template-columns:1fr;gap:16px}
-  .journey-node-building{width:62px;margin-top:-32px}
-  .journey-avatar{width:48px;height:58px}
-  .journey-story-card{padding:16px 18px}
-  .journey-story-card p{margin-bottom:12px;font-size:13.5px}
+  .journey-pin-inner{align-items:flex-start;padding:20px 0 72px}
+  .journey-container{width:calc(100% - 40px);gap:12px}
+  .journey-header{gap:8px}
+  .journey-pill{margin-bottom:6px;padding:4px 9px;font-size:9px}
+  .journey-header h2{font-size:1.85rem}
+  .journey-sub{font-size:12.5px;line-height:1.4}
+  .journey-split{grid-template-columns:1fr;gap:12px}
+  .journey-map{max-width:420px;margin:0 auto;aspect-ratio:600/370}
+  .journey-node-building{width:54px;margin-top:-28px}
+  .journey-avatar{width:46px;height:54px}
+  .journey-story-card{padding:12px 14px}
+  .journey-story-card h3{font-size:1.1rem;margin-bottom:4px}
+  .journey-story-card p{margin-bottom:10px;font-size:12.5px;line-height:1.45}
 }
 
-/* Journey Finale CTA + Scroll-to-Top Icon */
+.arrow-icon{width:18px;height:18px;flex:none;display:inline-block}
+.floating-nav .arrow-icon{width:15px;height:15px}
 .journey-finale{position:relative;z-index:2;width:min(1260px,calc(100% - 96px));margin:0 auto;padding:36px 0 130px}
 .journey-finale-card{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;background:var(--paper);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:clamp(22px,3.5vw,38px)}
 .journey-finale-copy h3{margin:0 0 8px;font:900 clamp(1.6rem,3vw,2.4rem)/1.05 var(--heading);letter-spacing:-.03em}
