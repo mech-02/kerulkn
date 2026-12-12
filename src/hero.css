@@ -256,13 +256,12 @@ html{scroll-behavior:smooth}
 
 /* Clean mobile floating nav */
 @media(max-width:760px){
-  .floating-nav{bottom:max(12px,env(safe-area-inset-bottom));max-width:calc(100vw - 20px);gap:2px;padding:4px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
-  .floating-nav::-webkit-scrollbar{display:none}
-  .floating-nav>button:not(.contact-button){padding:8px 10px;font-size:11px;white-space:nowrap;flex:none}
+  .floating-nav{bottom:max(12px,env(safe-area-inset-bottom));width:min(calc(100vw - 24px),390px);max-width:calc(100vw - 24px);justify-content:space-between;gap:2px;padding:4px;box-shadow:3px 3px 0 var(--ink);overflow:visible}
+  .floating-nav>button:not(.contact-button){flex:1 1 auto;min-width:0;padding:8px 6px;font-size:10.5px;letter-spacing:-.2px;text-align:center;white-space:nowrap}
   .floating-nav .rb-magnet{display:none}
 }
-@media(max-width:380px){
-  .floating-nav>button:not(.contact-button){padding:7px 8px;font-size:10px}
+@media(max-width:360px){
+  .floating-nav>button:not(.contact-button){padding:7px 4px;font-size:9.5px}
 }
 
 /* Sticky 4-Checkpoint Story / Journey Section */
