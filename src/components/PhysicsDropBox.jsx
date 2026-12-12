@@ -5,10 +5,10 @@ const TOKENS = [
   { label: 'Laravel · PHP', bg: '#1F1E1A', fg: '#FFF8EA' },
   { label: '4,000+ Submissions', bg: '#FFD52E', fg: '#1F1E1A' },
   { label: '81% AI Automated', bg: '#FFF8EA', fg: '#1F1E1A' },
-  { label: 'iPOSB Logistics', bg: '#2454F4', fg: '#FFF8EA' },
+  { label: 'Logistics App', bg: '#2454F4', fg: '#FFF8EA' },
   { label: 'Palm Oil Mill ERP', bg: '#1F1E1A', fg: '#FFF8EA' },
   { label: 'STEM Virtual Lab', bg: '#FFD52E', fg: '#1F1E1A' },
-  { label: 'Apploqic PLT', bg: '#FFF8EA', fg: '#1F1E1A' },
+  { label: 'Full-Stack Dev', bg: '#FFF8EA', fg: '#1F1E1A' },
   { label: 'REST APIs', bg: '#2454F4', fg: '#FFF8EA' },
   { label: 'Python · AI', bg: '#1F1E1A', fg: '#FFF8EA' },
   { label: 'React · UI/UX', bg: '#FFD52E', fg: '#1F1E1A' },
@@ -256,7 +256,7 @@ export function PhysicsDropBox() {
     <div className="physics-wrap">
       <div className="physics-head">
         <span>EXPERIENCE &amp; MILESTONES · DRAG &amp; TOSS</span>
-        <small>Apploqic Technologies PLT · Royal Malaysian Customs · UMS</small>
+        <small>Software Developer · Royal Malaysian Customs · UMS</small>
       </div>
       <div ref={arenaRef} className="physics-arena">
         {TOKENS.map((token, idx) => (
