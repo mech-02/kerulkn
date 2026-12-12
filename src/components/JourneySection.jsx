@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 const S_PATH =
-  'M 95 75 L 495 75 L 495 205 L 105 205 L 105 340 L 505 340';
+  'M 105 115 L 490 115 L 490 230 L 110 230 L 110 355 L 495 355';
 
 const CHECKPOINTS = [
   {
@@ -13,8 +13,8 @@ const CHECKPOINTS = [
     building: '/assets/buildings/building-1.png',
     pose: '/assets/poses/pose-3.png',
     alt: 'Lahad Datu shophouse sketch',
-    xPct: 95 / 600,
-    yPct: 75 / 420,
+    xPct: 105 / 600,
+    yPct: 115 / 420,
     t: 0,
   },
   {
@@ -26,8 +26,8 @@ const CHECKPOINTS = [
     building: '/assets/buildings/building-2.png',
     pose: '/assets/poses/pose-2.png',
     alt: 'High school building sketch',
-    xPct: 495 / 600,
-    yPct: 145 / 420,
+    xPct: 490 / 600,
+    yPct: 175 / 420,
     t: 0.34,
   },
   {
@@ -39,8 +39,8 @@ const CHECKPOINTS = [
     building: '/assets/buildings/building-3.png',
     pose: '/assets/poses/pose-5.png',
     alt: 'Asasi UMS foundation building sketch',
-    xPct: 105 / 600,
-    yPct: 260 / 420,
+    xPct: 110 / 600,
+    yPct: 285 / 420,
     t: 0.68,
   },
   {
@@ -52,8 +52,8 @@ const CHECKPOINTS = [
     building: '/assets/buildings/building-4.png',
     pose: '/assets/poses/pose-1.png',
     alt: 'UMS university hall sketch',
-    xPct: 505 / 600,
-    yPct: 340 / 420,
+    xPct: 495 / 600,
+    yPct: 355 / 420,
     t: 1,
   },
 ];
@@ -81,7 +81,7 @@ export function JourneySection({ sectionRef }) {
   const pathRef = useRef(null);
   const [progress, setProgress] = useState(0);
   const [pathLen, setPathLen] = useState(1200);
-  const [avatarPos, setAvatarPos] = useState({ x: 95 / 600, y: 75 / 420 });
+  const [avatarPos, setAvatarPos] = useState({ x: 105 / 600, y: 115 / 420 });
 
   useEffect(() => {
     const path = pathRef.current;
