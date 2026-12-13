@@ -263,9 +263,9 @@ html{scroll-behavior:smooth}
 }
 
 /* Sticky 4-Checkpoint Story / Journey Section */
-.journey-section{position:relative;background-color:var(--paper);background-image:linear-gradient(to right,#1F1E1A10 1px,transparent 1px),linear-gradient(to bottom,#1F1E1A10 1px,transparent 1px);background-size:32px 32px;color:var(--ink);border-top:3px solid var(--ink)}
+.journey-section{position:relative;padding-top:28px;background-color:var(--paper);background-image:linear-gradient(to right,#1F1E1A10 1px,transparent 1px),linear-gradient(to bottom,#1F1E1A10 1px,transparent 1px);background-size:32px 32px;color:var(--ink);border-top:3px solid var(--ink)}
 .journey-pin-outer{position:relative;height:390svh}
-.journey-pin-inner{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden;padding-bottom:54px}
+.journey-pin-inner{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden;padding:36px 0 64px}
 .journey-sprites{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.65}
 .journey-container{position:relative;z-index:2;width:min(1260px,calc(100% - 96px));margin:0 auto;display:flex;flex-direction:column;gap:24px}
 .journey-header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
@@ -304,7 +304,7 @@ html{scroll-behavior:smooth}
 .journey-step-dots button.is-active{background:var(--yellow);box-shadow:2px 2px 0 var(--ink)}
 
 @media(max-width:900px){
-  .journey-pin-inner{align-items:flex-start;padding:28px 0 84px}
+  .journey-pin-inner{align-items:flex-start;padding:36px 0 84px}
   .journey-container{width:calc(100% - 36px);gap:12px}
   .journey-header{gap:6px}
   .journey-pill{margin-bottom:6px;padding:4px 9px;font-size:9px}
