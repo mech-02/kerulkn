@@ -1,6 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
 import { PhysicsDropBox } from './PhysicsDropBox';
 
+const TERMINAL_URL = 'https://mech-02.github.io/terminal/';
+
+const TERMINAL_SHOTS = [
+  {
+    src: '/assets/projects/terminal-2.jpg',
+    label: 'Command Prompt',
+    alt: 'Midnight Terminal interactive CRT command prompt screen',
+  },
+  {
+    src: '/assets/projects/terminal-3.jpg',
+    label: 'Put The Disk In',
+    alt: 'Midnight Terminal CRT warning message with blue storm glow outside',
+  },
+  {
+    src: '/assets/projects/terminal-1.jpg',
+    label: 'Modem Signal',
+    alt: 'Midnight Terminal CRT screen with modem signal and subtitle',
+  },
+];
+
 const PROJECTS = [
   {
     num: '01',
@@ -87,6 +107,18 @@ export function ExperienceSection({ sectionRef }) {
   const trackRef = useRef(null);
   const [translateX, setTranslateX] = useState(0);
   const [progress, setProgress] = useState(0);
+  const [terminalFrame, setTerminalFrame] = useState(0);
+  const [blenderPlaying, setBlenderPlaying] = useState(false);
+  const [lightbox, setLightbox] = useState(null);
+
+  useEffect(() => {
+    if (!lightbox) return;
+    const onKey = (event) => {
+      if (event.key === 'Escape') setLightbox(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [lightbox]);
 
   useEffect(() => {
     let raf = 0;
@@ -218,9 +250,319 @@ export function ExperienceSection({ sectionRef }) {
         </div>
       </div>
 
+      <div className="exp-container exp-featured-container">
+        <div className="exp-featured-header">
+          <div>
+            <span className="exp-pill">PERSONAL LAB · INTERACTIVE &amp; AI BUILDS</span>
+            <h3 className="exp-featured-heading">
+              Personal <span className="exp-accent">Projects</span>
+            </h3>
+          </div>
+          <p className="exp-sub">
+            Solo engineering experiments—from browser-based interactive
+            terminals to AI-driven headless 3D pipelines.
+          </p>
+        </div>
+
+        {/* Project 1: Midnight Terminal (Steam-style gallery + right details panel) */}
+        <article className="exp-showcase-block exp-steam-block">
+          <div className="exp-steam-gallery">
+            <div className="exp-steam-main">
+              <img
+                src={TERMINAL_SHOTS[terminalFrame].src}
+                alt={TERMINAL_SHOTS[terminalFrame].alt}
+                loading="lazy"
+                decoding="async"
+                onClick={() =>
+                  setLightbox({
+                    type: 'image',
+                    src: TERMINAL_SHOTS[terminalFrame].src,
+                    title: 'Midnight Terminal · Larkspur Hollow',
+                    meta: TERMINAL_SHOTS[terminalFrame].label,
+                  })
+                }
+              />
+              <button
+                type="button"
+                className="exp-steam-arrow is-prev"
+                aria-label="Previous screenshot"
+                onClick={() =>
+                  setTerminalFrame(
+                    (i) => (i - 1 + TERMINAL_SHOTS.length) % TERMINAL_SHOTS.length
+                  )
+                }
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                className="exp-steam-arrow is-next"
+                aria-label="Next screenshot"
+                onClick={() =>
+                  setTerminalFrame((i) => (i + 1) % TERMINAL_SHOTS.length)
+                }
+              >
+                ›
+              </button>
+              <span className="exp-steam-caption">
+                {terminalFrame + 1} / {TERMINAL_SHOTS.length} ·{' '}
+                {TERMINAL_SHOTS[terminalFrame].label}
+              </span>
+            </div>
+
+            <div
+              className="exp-steam-thumbs"
+              role="tablist"
+              aria-label="Midnight Terminal screenshots"
+            >
+              {TERMINAL_SHOTS.map((shot, idx) => (
+                <button
+                  key={shot.label}
+                  type="button"
+                  role="tab"
+                  aria-selected={terminalFrame === idx}
+                  className={`exp-steam-thumb${
+                    terminalFrame === idx ? ' is-active' : ''
+                  }`}
+                  onClick={() => setTerminalFrame(idx)}
+                >
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span>{shot.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="exp-steam-info">
+            <div className="exp-card-top">
+              <span className="exp-role">INTERACTIVE WEB · PERSONAL WEBSITE</span>
+              <span className="exp-badge">LIVE</span>
+            </div>
+            <h3>Midnight Terminal · Larkspur Hollow</h3>
+            <p>
+              An atmospheric retro CRT terminal mystery made by me—inspired by{' '}
+              <em>Gravity Falls</em>’{' '}
+              <a
+                href="https://thisisnotawebsitedotcom.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="exp-inline-link"
+              >
+                thisisnotawebsitedotcom.com
+              </a>
+              . Step into Eli’s bedroom at midnight, interact with props on the
+              desk, and uncover the story through a working command-line display.
+            </p>
+            <p className="exp-detail-note">
+              <strong>How I built it:</strong> Modeled and lit the 3D room
+              scene in Blender, then brought it into the browser with HTML, CSS,
+              JavaScript, WebGL effects, and custom sound assets for ambient
+              audio and modem cues.
+            </p>
+            <div className="exp-tags">
+              <span>Blender</span>
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>WebGL</span>
+              <span>Sound Assets</span>
+            </div>
+            <div className="exp-featured-actions">
+              <a
+                className="exp-btn exp-btn-primary"
+                href={TERMINAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open Live Site
+                <svg className="arrow-icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M7 17L17 7M9 7h8v8"
+                  />
+                </svg>
+              </a>
+              <button
+                type="button"
+                className="exp-btn"
+                onClick={() =>
+                  setLightbox({
+                    type: 'image',
+                    src: TERMINAL_SHOTS[terminalFrame].src,
+                    title: 'Midnight Terminal · Larkspur Hollow',
+                    meta: TERMINAL_SHOTS[terminalFrame].label,
+                  })
+                }
+              >
+                Inspect Screen
+              </button>
+            </div>
+          </div>
+        </article>
+
+        {/* Project 2: Standalone Full-Width Blender 3D Video Showcase */}
+        <article className="exp-showcase-block exp-video-block">
+          <div className="exp-video-stage">
+            {blenderPlaying ? (
+              <video
+                src="/assets/projects/blender-3d-recreation.mp4"
+                poster="/assets/projects/blender-3d-poster.jpg"
+                controls
+                autoPlay
+                loop
+                playsInline
+              />
+            ) : (
+              <button
+                type="button"
+                className="exp-video-cover"
+                onClick={() => setBlenderPlaying(true)}
+                aria-label="Play Headless Blender 3D animation"
+              >
+                <img
+                  src="/assets/projects/blender-3d-poster.jpg"
+                  alt="3D Blender recreation of Kerul's isometric building artwork"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="exp-play-overlay">
+                  <span className="exp-play-circle" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path fill="currentColor" d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                  <span className="exp-play-label">CLICK TO PLAY 3D ANIMATION</span>
+                </span>
+              </button>
+            )}
+          </div>
+
+          <div className="exp-video-body">
+            <div className="exp-video-copy">
+              <div className="exp-card-top">
+                <span className="exp-role">HEADLESS BLENDER · AI CODEX</span>
+                <span className="exp-badge">3D ANIMATION</span>
+              </div>
+              <h3>2D Artwork → 3D Animation</h3>
+              <p>
+                A 3D animated recreation of my own isometric 2D building
+                illustration—built by connecting AI Codex directly to Blender in
+                headless mode. Instead of modeling manually in the GUI, the
+                architecture, green roof tiles, glowing lanterns, falling
+                petals, lighting, and camera motion were generated and rendered
+                through Python scripts.
+              </p>
+              <div className="exp-tags">
+                <span>Blender Headless</span>
+                <span>AI Codex</span>
+                <span>Python</span>
+                <span>3D Animation</span>
+              </div>
+              <div className="exp-featured-actions">
+                {!blenderPlaying && (
+                  <button
+                    type="button"
+                    className="exp-btn exp-btn-primary"
+                    onClick={() => setBlenderPlaying(true)}
+                  >
+                    Play Video
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className={blenderPlaying ? 'exp-btn exp-btn-primary' : 'exp-btn'}
+                  onClick={() =>
+                    setLightbox({
+                      type: 'video',
+                      src: '/assets/projects/blender-3d-recreation.mp4',
+                      poster: '/assets/projects/blender-3d-poster.jpg',
+                      title: 'Headless Blender × AI Codex 3D Recreation',
+                      meta: '720p Compressed · Automated via Headless Blender + AI Codex',
+                    })
+                  }
+                >
+                  Open Fullscreen
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="exp-ref-card"
+              onClick={() =>
+                setLightbox({
+                  type: 'image',
+                  src: '/assets/projects/blender-2d-reference.jpg',
+                  title: 'Original 2D Artwork Reference',
+                  meta: 'Source Illustration by Kerul · Recreated in 3D via Headless Blender',
+                })
+              }
+              aria-label="Inspect original 2D reference artwork"
+            >
+              <img
+                src="/assets/projects/blender-2d-reference.jpg"
+                alt="Original 2D isometric building artwork by Kerul"
+                loading="lazy"
+                decoding="async"
+              />
+              <span className="exp-ref-caption">
+                <strong>Original 2D Artwork</strong>
+                <small>Click to inspect reference</small>
+              </span>
+            </button>
+          </div>
+        </article>
+      </div>
+
       <div className="exp-container exp-physics-container">
         <PhysicsDropBox />
       </div>
+
+      {lightbox && (
+        <div
+          className="drift-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={lightbox.title}
+          onClick={() => setLightbox(null)}
+        >
+          <div className="drift-lightbox-inner" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="drift-lightbox-close"
+              onClick={() => setLightbox(null)}
+              aria-label="Close preview"
+            >
+              ×
+            </button>
+            {lightbox.type === 'video' ? (
+              <video
+                src={lightbox.src}
+                poster={lightbox.poster}
+                controls
+                autoPlay
+                loop
+                playsInline
+              />
+            ) : (
+              <img src={lightbox.src} alt={lightbox.title} draggable={false} />
+            )}
+            <div className="drift-lightbox-meta">
+              <span>{lightbox.title}</span>
+              <small>{lightbox.meta}</small>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

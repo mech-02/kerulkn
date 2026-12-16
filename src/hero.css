@@ -158,7 +158,7 @@ html{scroll-behavior:smooth}
 
 .drift-lightbox{position:fixed;inset:0;z-index:80;background:rgb(15 15 14 / .82);backdrop-filter:blur(6px);display:grid;place-items:center;padding:24px}
 .drift-lightbox-inner{position:relative;max-width:min(820px,92vw);max-height:88svh;background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:10px 10px 0 var(--ink);padding:16px;display:flex;flex-direction:column;gap:12px}
-.drift-lightbox-inner img{max-width:100%;max-height:72svh;object-fit:contain;display:block;border:2px solid var(--ink)}
+.drift-lightbox-inner img,.drift-lightbox-inner video{max-width:100%;max-height:72svh;object-fit:contain;display:block;border:2px solid var(--ink);background:#0b0e11}
 .drift-lightbox-close{position:absolute;right:12px;top:8px;border:2px solid var(--ink);background:var(--yellow);color:var(--ink);width:32px;height:32px;font:700 20px/1 var(--mono);display:grid;place-items:center}
 .drift-lightbox-meta{display:flex;justify-content:space-between;align-items:center;font:700 12px var(--mono)}
 .drift-lightbox-meta small{color:rgb(31 30 26 / .7)}
@@ -235,6 +235,63 @@ html{scroll-behavior:smooth}
 .exp-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
 .exp-tags span{padding:4px 9px;background:#FFF4C2;border:1.5px solid var(--ink);font:700 10px var(--mono)}
 
+.exp-featured-container{margin-top:32px;margin-bottom:36px;gap:28px}
+.exp-featured-header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.exp-featured-heading{margin:0;font:900 clamp(1.8rem,3.6vw,2.8rem)/1 var(--heading);letter-spacing:-.03em}
+.exp-showcase-block{background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.exp-showcase-block h3{margin:0;font:800 clamp(1.3rem,2.2vw,1.7rem)/1.18 var(--body);letter-spacing:-.02em}
+.exp-showcase-block p{margin:0;font-size:15px;line-height:1.62;color:rgb(31 30 26 / .88)}
+.exp-inline-link{color:var(--blue);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.exp-inline-link:hover{color:var(--ink)}
+.exp-detail-note{padding:10px 12px;background:#FFF7D6;border:2px solid var(--ink);font-size:13.5px!important;line-height:1.55!important}
+
+/* Steam-style gallery + right details panel */
+.exp-steam-block{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr)}
+.exp-steam-gallery{background:#0b0e11;border-right:3px solid var(--ink);display:flex;flex-direction:column}
+.exp-steam-main{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0b0e11}
+.exp-steam-main img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.exp-steam-arrow{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:48px;border:2px solid var(--ink);background:rgb(255 225 77 / .92);color:var(--ink);font:900 24px/1 var(--mono);display:grid;place-items:center;cursor:pointer;transition:background .15s,transform .15s}
+.exp-steam-arrow:hover{background:var(--yellow);transform:translateY(-50%) scale(1.06)}
+.exp-steam-arrow.is-prev{left:12px}
+.exp-steam-arrow.is-next{right:12px}
+.exp-steam-caption{position:absolute;left:12px;bottom:12px;padding:4px 10px;background:rgb(15 15 14 / .84);color:var(--paper);border:1.5px solid rgb(255 255 255 / .24);font:700 10px var(--mono);letter-spacing:.5px}
+.exp-steam-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px;background:#13161b;border-top:2.5px solid var(--ink)}
+.exp-steam-thumb{position:relative;padding:0;border:2.5px solid rgb(255 255 255 / .18);background:#0b0e11;overflow:hidden;cursor:pointer;text-align:left;transition:border-color .15s,transform .15s;opacity:.72}
+.exp-steam-thumb:hover{opacity:1;border-color:var(--paper)}
+.exp-steam-thumb.is-active{opacity:1;border-color:var(--yellow);box-shadow:0 0 0 2px var(--yellow)}
+.exp-steam-thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.exp-steam-thumb span{display:block;padding:5px 8px;background:#0b0e11;color:var(--paper);font:700 10px var(--mono);letter-spacing:.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.exp-steam-thumb.is-active span{background:var(--yellow);color:var(--ink)}
+.exp-steam-info{padding:26px;display:flex;flex-direction:column;gap:14px}
+
+/* Standalone Blender video showcase (side-by-side so full video + desc fit on screen) */
+.exp-video-block{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr)}
+.exp-video-stage{position:relative;aspect-ratio:16/9;background:#0b0e11;border-right:3px solid var(--ink);overflow:hidden;align-self:center;width:100%;height:100%}
+.exp-video-stage video{width:100%;height:100%;object-fit:contain;display:block;background:#0b0e11}
+.exp-video-cover{position:relative;width:100%;height:100%;padding:0;border:0;background:#0b0e11;cursor:pointer;display:block}
+.exp-video-cover img{width:100%;height:100%;object-fit:contain;display:block;transition:filter .25s}
+.exp-video-cover:hover img{filter:brightness(.88)}
+.exp-play-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(circle,rgb(15 15 14 / .2) 0%,rgb(15 15 14 / .5) 100%)}
+.exp-play-circle{width:72px;height:72px;border-radius:50%;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);display:grid;place-items:center;transition:transform .18s,box-shadow .18s,background .18s}
+.exp-play-circle svg{width:32px;height:32px;margin-left:4px}
+.exp-video-cover:hover .exp-play-circle{transform:translate(-2px,-2px) scale(1.06);box-shadow:7px 7px 0 var(--ink);background:var(--blue);color:var(--paper)}
+.exp-play-label{padding:6px 14px;background:var(--ink);color:var(--paper);border:2px solid var(--paper);font:700 11px var(--mono);letter-spacing:1px}
+.exp-video-body{padding:24px 26px;display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+.exp-video-copy{display:flex;flex-direction:column;gap:12px}
+.exp-ref-card{display:flex;align-items:center;gap:12px;padding:8px;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:#f7f5ee;cursor:pointer;text-align:left;transition:transform .18s,box-shadow .18s}
+.exp-ref-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.exp-ref-card img{width:68px;height:68px;flex:0 0 68px;object-fit:contain;display:block;background:#fff;border:1.5px solid var(--ink)}
+.exp-ref-caption{display:flex;flex-direction:column;gap:2px}
+.exp-ref-caption strong{font:800 12.5px var(--body);color:var(--ink)}
+.exp-ref-caption small{font:700 10px var(--mono);color:rgb(31 30 26 / .68)}
+
+.exp-badge{padding:3px 8px;background:var(--yellow);color:var(--ink);border:1.5px solid var(--ink);font:700 10px var(--mono);letter-spacing:.6px}
+.exp-featured-actions{display:flex;gap:10px;flex-wrap:wrap;padding-top:6px}
+.exp-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font:700 12px var(--mono);text-decoration:none;cursor:pointer;transition:transform .14s,box-shadow .14s,background .14s}
+.exp-btn:hover{transform:translate(-1px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.exp-btn-primary{background:var(--blue);color:var(--paper)}
+.exp-btn .arrow-icon{width:14px;height:14px}
+
 .physics-wrap{background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);overflow:hidden}
 .physics-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;border-bottom:2.5px solid var(--ink);background:var(--blue);color:var(--paper);font:700 11px var(--mono);letter-spacing:.6px}
 .physics-head small{opacity:.88;font-size:10px}
@@ -249,6 +306,12 @@ html{scroll-behavior:smooth}
   .exp-card{flex:0 0 82vw;max-width:340px;padding:20px}
   .exp-card h3{font-size:19px}
   .exp-card p{font-size:13.5px}
+  .exp-steam-block,.exp-video-block{grid-template-columns:1fr}
+  .exp-steam-gallery,.exp-video-stage{border-right:0;border-bottom:3px solid var(--ink)}
+  .exp-steam-info,.exp-video-body{padding:18px 20px 20px}
+  .exp-play-circle{width:60px;height:60px}
+  .exp-play-circle svg{width:26px;height:26px}
+  .exp-showcase-block p{font-size:13.5px}
   .physics-arena{height:290px}
 }
 

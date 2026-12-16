@@ -12,7 +12,7 @@ const TOKENS = [
   { label: 'REST APIs', bg: '#2454F4', fg: '#FFF8EA' },
   { label: 'Python · AI', bg: '#1F1E1A', fg: '#FFF8EA' },
   { label: 'React · UI/UX', bg: '#FFD52E', fg: '#1F1E1A' },
-  { label: 'UMS · CGPA 3.24', bg: '#FFF8EA', fg: '#1F1E1A' },
+  { label: 'UMS · BSc (Hons)', bg: '#FFF8EA', fg: '#1F1E1A' },
 ];
 
 /**

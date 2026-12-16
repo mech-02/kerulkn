@@ -270,8 +270,9 @@ export function JourneySection({ sectionRef }) {
             <span className="journey-pill">READY TO COLLABORATE?</span>
             <h3>Let’s build something together.</h3>
             <p>
-              Available for full-time software engineering roles, mobile &amp;
-              web builds, and AI automation projects.
+              Available for freelance website builds, mobile &amp; web apps, AI
+              automation, and full-time software engineering across Kota
+              Kinabalu (KK), Sandakan, and Sabah.
             </p>
           </div>
           <div className="journey-finale-actions">

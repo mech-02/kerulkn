@@ -62,7 +62,7 @@ export function AboutSection({ sectionRef, progress = 0 }) {
         <footer className="about-footer">
           <a href="mailto:kerulkn02@gmail.com">kerulkn02@gmail.com</a>
           <a href="tel:+60177210810">+60 17 721 0810</a>
-          <span>Sabah, Malaysia</span>
+          <span>Kota Kinabalu · Sandakan · Sabah</span>
         </footer>
       </div>
     </section>
