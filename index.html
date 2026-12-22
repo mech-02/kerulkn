@@ -10,42 +10,69 @@
   <meta name="author" content="Mohamad Kahirul Bin Mohammadkan">
   <meta name="geo.region" content="MY-12">
   <meta name="geo.placename" content="Kota Kinabalu, Sandakan, Sabah, Malaysia">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://kerul.my/">
+  <link rel="alternate" type="text/plain" title="LLM Summary" href="https://kerul.my/llms.txt">
 
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kerul.kn">
   <meta property="og:url" content="https://kerul.my/">
   <meta property="og:title" content="Mohamad Kahirul (Kai) — Freelance Web &amp; Software Developer | KK, Sandakan &amp; Sabah">
   <meta property="og:description" content="Freelance website developer &amp; full-stack software engineer serving Kota Kinabalu (KK), Sandakan, and Sabah, Malaysia. Custom websites, Laravel, React, Flutter apps &amp; AI automation.">
-  <meta property="og:image" content="https://kerul.my/assets/card-acrylic-front-1200.png">
+  <meta property="og:image" content="https://kerul.my/assets/og-preview.jpg">
   <meta property="og:locale" content="en_MY">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Mohamad Kahirul (Kai) — Freelance Web &amp; Software Developer | KK, Sandakan &amp; Sabah">
   <meta name="twitter:description" content="Freelance website developer &amp; full-stack software engineer in Kota Kinabalu (KK), Sandakan, and Sabah, Malaysia.">
-  <meta name="twitter:image" content="https://kerul.my/assets/card-acrylic-front-1200.png">
+  <meta name="twitter:image" content="https://kerul.my/assets/og-preview.jpg">
 
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap">
-  <link rel="preload" as="image" href="/assets/card-acrylic-front-1200.png">
-  <link rel="preload" as="image" href="/assets/card-acrylic-back-1200.png">
+  <link rel="preload" as="image" type="image/webp" href="/assets/card-acrylic-front-1200.webp">
+  <link rel="preload" as="image" type="image/webp" href="/assets/card-acrylic-back-1200.webp">
 
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@graph": [
         {
+          "@type": "WebSite",
+          "@id": "https://kerul.my/#website",
+          "url": "https://kerul.my/",
+          "name": "Kerul.kn — Mohamad Kahirul (Kai)",
+          "description": "Portfolio of Mohamad Kahirul (Kai), freelance website developer and full-stack software engineer serving Kota Kinabalu (KK), Sandakan, and Sabah, Malaysia.",
+          "inLanguage": "en-MY",
+          "publisher": { "@id": "https://kerul.my/#person" }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://kerul.my/#webpage",
+          "url": "https://kerul.my/",
+          "name": "Mohamad Kahirul (Kai) — Freelance Web & Software Developer | Kota Kinabalu, Sandakan & Sabah",
+          "isPartOf": { "@id": "https://kerul.my/#website" },
+          "about": { "@id": "https://kerul.my/#person" },
+          "mainEntity": { "@id": "https://kerul.my/#service" },
+          "inLanguage": "en-MY"
+        },
+        {
           "@type": "Person",
           "@id": "https://kerul.my/#person",
           "name": "Mohamad Kahirul Bin Mohammadkan",
           "alternateName": ["Kai", "kerul.kn", "Kerul"],
           "url": "https://kerul.my/",
+          "image": "https://kerul.my/assets/kai-cutout.webp",
           "jobTitle": "Freelance Web & Full-Stack Software Developer",
           "description": "Freelance website developer and full-stack software developer building business websites, Laravel & React web platforms, Flutter mobile apps, and AI automation in Kota Kinabalu (KK), Sandakan, and Sabah, Malaysia.",
           "email": "mailto:kerulkn02@gmail.com",
           "telephone": "+601160812294",
+          "knowsLanguage": ["en", "ms"],
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Universiti Malaysia Sabah"
+          },
           "address": {
             "@type": "PostalAddress",
             "addressLocality": "Kota Kinabalu",
@@ -65,6 +92,8 @@
             "WordPress",
             "PHP",
             "Python",
+            "WebGL",
+            "Blender",
             "AI Automation",
             "UI/UX Design"
           ]
@@ -74,7 +103,7 @@
           "@id": "https://kerul.my/#service",
           "name": "Kerul.kn — Freelance Web & Software Development",
           "url": "https://kerul.my/",
-          "image": "https://kerul.my/assets/card-acrylic-front-1200.png",
+          "image": "https://kerul.my/assets/og-preview.jpg",
           "telephone": "+601160812294",
           "email": "mailto:kerulkn02@gmail.com",
           "founder": { "@id": "https://kerul.my/#person" },
@@ -98,6 +127,44 @@
             "Flutter Mobile App Development",
             "AI Workflow Automation"
           ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://kerul.my/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Who is Mohamad Kahirul (Kai / kerul.kn)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Mohamad Kahirul (Kai), known online as kerul.kn, is a full-stack software developer, freelance website developer, and doodle artist from Sabah, Malaysia (Universiti Malaysia Sabah BSc Honours graduate in Mathematics with Computer Graphics)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does Kai offer freelance website development in Kota Kinabalu (KK), Sandakan, and Sabah?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Kai builds custom business websites, portfolios, WordPress sites, Laravel and React web apps, Flutter mobile apps, and AI workflow automation for clients in Kota Kinabalu (KK), Sandakan, Lahad Datu, across Sabah, and remotely throughout Malaysia."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What technologies and tools does Kai use?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Kai works with React, Laravel, PHP, JavaScript, HTML, CSS, Flutter, Dart, Python, MySQL, WordPress, WebGL, Blender, and AI automation pipelines."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How can I contact or hire Kai for a website or app project?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "You can reach Kai directly via WhatsApp at +60 11 6081 2294, by email at kerulkn02@gmail.com, or on LinkedIn at linkedin.com/in/mohdkahirul."
+              }
+            }
+          ]
         }
       ]
     }
@@ -105,6 +172,26 @@
 </head>
 <body>
   <div id="root"></div>
+  <noscript>
+    <main style="max-width:760px;margin:2rem auto;padding:1.5rem;font-family:sans-serif;line-height:1.6">
+      <h1>Mohamad Kahirul (Kai / kerul.kn) — Freelance Web &amp; Software Developer in Kota Kinabalu, Sandakan &amp; Sabah, Malaysia</h1>
+      <p>Full-stack software developer, freelance website developer, and doodle artist based in Sabah, Malaysia—building custom business websites, Laravel &amp; React web applications, Flutter mobile apps, and AI workflow automation for clients in Kota Kinabalu (KK), Sandakan, Lahad Datu, and across Malaysia.</p>
+      <h2>Services</h2>
+      <ul>
+        <li>Freelance Business &amp; Portfolio Websites (Custom React/HTML, WordPress, cPanel deployment)</li>
+        <li>Full-Stack Web Systems (Laravel, PHP, React, MySQL, WhatsApp/Twilio integration)</li>
+        <li>Cross-Platform Mobile Apps (Flutter &amp; Dart)</li>
+        <li>AI Automation &amp; Headless 3D Pipelines (Python, AI Codex, Blender)</li>
+      </ul>
+      <h2>Featured Personal Projects</h2>
+      <ul>
+        <li><a href="https://mech-02.github.io/terminal/">Midnight Terminal · Larkspur Hollow</a> — Interactive retro CRT terminal mystery built with Blender, HTML, CSS, JavaScript, WebGL, and custom sound assets.</li>
+        <li>Headless Blender × AI Codex 3D Recreation — 2D isometric artwork recreated as a 3D animated scene programmatically via Python.</li>
+      </ul>
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:kerulkn02@gmail.com">kerulkn02@gmail.com</a> · WhatsApp: <a href="https://wa.me/601160812294">+60 11 6081 2294</a> · LinkedIn: <a href="https://www.linkedin.com/in/mohdkahirul">linkedin.com/in/mohdkahirul</a></p>
+    </main>
+  </noscript>
   <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>

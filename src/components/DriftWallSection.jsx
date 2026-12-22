@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 
 const ARTWORKS = [
-  { id: 'art-1', src: '/assets/art-only/art-1.png', label: 'Negeri Sembilan Heritage' },
-  { id: 'art-2', src: '/assets/art-only/art-2.png', label: 'Gempak Raya 2K26' },
-  { id: 'art-3', src: '/assets/art-only/art-3.png', label: 'Straw Hat Crew' },
-  { id: 'art-4', src: '/assets/art-only/art-4.png', label: 'ASEAN Culture Collage' },
-  { id: 'art-5', src: '/assets/art-only/art-5.png', label: 'Malaysia Pride' },
-  { id: 'art-6', src: '/assets/art-only/art-6.png', label: 'FSSK UKM Campus' },
+  { id: 'art-1', src: '/assets/art-only/art-1.webp', label: 'Negeri Sembilan Heritage' },
+  { id: 'art-2', src: '/assets/art-only/art-2.webp', label: 'Gempak Raya 2K26' },
+  { id: 'art-3', src: '/assets/art-only/art-3.webp', label: 'Straw Hat Crew' },
+  { id: 'art-4', src: '/assets/art-only/art-4.webp', label: 'ASEAN Culture Collage' },
+  { id: 'art-5', src: '/assets/art-only/art-5.webp', label: 'Malaysia Pride' },
+  { id: 'art-6', src: '/assets/art-only/art-6.webp', label: 'FSSK UKM Campus' },
 ];
 
 /**

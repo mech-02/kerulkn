@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 
 const SCREENS = [
-  { id: 'onb', src: '/assets/uiux/ONB-01.png', title: 'Onboarding', tag: 'ONB-01' },
-  { id: 'auth', src: '/assets/uiux/AUTH-01.png', title: 'Auth & Sign In', tag: 'AUTH-01' },
-  { id: 'home', src: '/assets/uiux/HOME-01.png', title: 'Home Dashboard', tag: 'HOME-01' },
-  { id: 'track', src: '/assets/uiux/TRACK-08.png', title: 'Live Tracking', tag: 'TRACK-08' },
-  { id: 'menu', src: '/assets/uiux/DARK-MENU-01.png', title: 'Dark Menu', tag: 'DARK-MENU-01' },
-  { id: 'profile', src: '/assets/uiux/PROFILE-01.png', title: 'User Profile', tag: 'PROFILE-01' },
+  { id: 'onb', src: '/assets/uiux/ONB-01.webp', title: 'Onboarding', tag: 'ONB-01' },
+  { id: 'auth', src: '/assets/uiux/AUTH-01.webp', title: 'Auth & Sign In', tag: 'AUTH-01' },
+  { id: 'home', src: '/assets/uiux/HOME-01.webp', title: 'Home Dashboard', tag: 'HOME-01' },
+  { id: 'track', src: '/assets/uiux/TRACK-08.webp', title: 'Live Tracking', tag: 'TRACK-08' },
+  { id: 'menu', src: '/assets/uiux/DARK-MENU-01.webp', title: 'Dark Menu', tag: 'DARK-MENU-01' },
+  { id: 'profile', src: '/assets/uiux/PROFILE-01.webp', title: 'User Profile', tag: 'PROFILE-01' },
 ];
 
 /**

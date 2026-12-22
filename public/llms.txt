@@ -1,0 +1,32 @@
+# Mohamad Kahirul (Kai / kerul.kn)
+
+> Freelance Website Developer & Full-Stack Software Developer based in Sabah, Malaysia — serving Kota Kinabalu (KK), Sandakan, Lahad Datu, and clients across Malaysia.
+
+- Website: https://kerul.my/
+- Email: kerulkn02@gmail.com
+- WhatsApp: https://wa.me/601160812294
+- LinkedIn: https://www.linkedin.com/in/mohdkahirul
+- GitHub: https://github.com/mech-02
+
+## Services & Service Areas
+- **Service Areas:** Kota Kinabalu (KK), Sandakan, Lahad Datu, Sabah, and remote across Malaysia.
+- **Freelance Website Development:** Custom responsive business websites, landing pages, portfolios, and WordPress / Elementor deployments with cPanel hosting.
+- **Full-Stack Web Applications:** Laravel, PHP, React, Node.js, MySQL, REST APIs, and WhatsApp/Twilio integrations.
+- **Mobile App Development:** Cross-platform Flutter & Dart apps (logistics, operations, attendance, virtual labs).
+- **AI & 3D Workflow Automation:** Python automation, AI receipt verification, and programmatic headless Blender 3D pipelines.
+- **UI/UX Design & Illustration:** Mobile UI/UX prototyping and original doodle artwork.
+
+## Featured Personal Projects
+- [Midnight Terminal · Larkspur Hollow](https://mech-02.github.io/terminal/): Interactive retro CRT terminal mystery inspired by Gravity Falls' thisisnotawebsitedotcom.com, built solo with Blender, HTML, CSS, JavaScript, WebGL, and custom sound assets.
+- **Headless Blender × AI Codex 3D Recreation**: Recreated an original 2D isometric building artwork into a 3D animated scene programmatically by connecting AI Codex to headless Blender via Python.
+
+## Selected Engineering Work
+- Logistics & Transport Flutter App (digitising delivery receipts, billing, and operations)
+- AI-Powered Campaign Platform (Laravel + Python, 4,000+ submissions, 81% AI-automated approvals)
+- Attendance + WhatsApp Notification System (Laravel, Flutter, React, Twilio)
+- Palm Oil Mill Management System (Laravel, PHP, MySQL)
+- Custom WordPress Business & Portfolio Websites
+
+## Education & Background
+- BSc (Hons) in Mathematics with Computer Graphics, Universiti Malaysia Sabah (UMS).
+- Originally from Lahad Datu, Sabah; working as a Software Developer and freelance web developer in Sabah, Malaysia.

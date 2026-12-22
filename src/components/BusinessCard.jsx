@@ -193,7 +193,7 @@ export function BusinessCard() {
                 <div className="card-face front" aria-hidden={flipped}>
                   <img
                     className="face"
-                    src="/assets/card-acrylic-front-1200.png"
+                    src="/assets/card-acrylic-front-1200.webp"
                     decoding="async"
                     alt="Front of Kerul’s glossy yellow acrylic card, with KERUL.KN, ART + CODE and die-cut stickers"
                     onLoad={() => {
@@ -207,7 +207,7 @@ export function BusinessCard() {
                 <div className="card-face back" aria-hidden={!flipped}>
                   <img
                     className="face"
-                    src="/assets/card-acrylic-back-1200.png"
+                    src="/assets/card-acrylic-back-1200.webp"
                     decoding="async"
                     alt="Back of Kerul’s glossy blue acrylic card, with cream KN monogram, Sabah location and @kerul.kn"
                     onLoad={() => {

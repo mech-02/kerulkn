@@ -5,17 +5,17 @@ const TERMINAL_URL = 'https://mech-02.github.io/terminal/';
 
 const TERMINAL_SHOTS = [
   {
-    src: '/assets/projects/terminal-2.jpg',
+    src: '/assets/projects/terminal-2.webp',
     label: 'Command Prompt',
     alt: 'Midnight Terminal interactive CRT command prompt screen',
   },
   {
-    src: '/assets/projects/terminal-3.jpg',
+    src: '/assets/projects/terminal-3.webp',
     label: 'Put The Disk In',
     alt: 'Midnight Terminal CRT warning message with blue storm glow outside',
   },
   {
-    src: '/assets/projects/terminal-1.jpg',
+    src: '/assets/projects/terminal-1.webp',
     label: 'Modem Signal',
     alt: 'Midnight Terminal CRT screen with modem signal and subtitle',
   },
@@ -415,7 +415,7 @@ export function ExperienceSection({ sectionRef }) {
             {blenderPlaying ? (
               <video
                 src="/assets/projects/blender-3d-recreation.mp4"
-                poster="/assets/projects/blender-3d-poster.jpg"
+                poster="/assets/projects/blender-3d-poster.webp"
                 controls
                 autoPlay
                 loop
@@ -429,7 +429,7 @@ export function ExperienceSection({ sectionRef }) {
                 aria-label="Play Headless Blender 3D animation"
               >
                 <img
-                  src="/assets/projects/blender-3d-poster.jpg"
+                  src="/assets/projects/blender-3d-poster.webp"
                   alt="3D Blender recreation of Kerul's isometric building artwork"
                   loading="lazy"
                   decoding="async"
@@ -484,7 +484,7 @@ export function ExperienceSection({ sectionRef }) {
                     setLightbox({
                       type: 'video',
                       src: '/assets/projects/blender-3d-recreation.mp4',
-                      poster: '/assets/projects/blender-3d-poster.jpg',
+                      poster: '/assets/projects/blender-3d-poster.webp',
                       title: 'Headless Blender × AI Codex 3D Recreation',
                       meta: '720p Compressed · Automated via Headless Blender + AI Codex',
                     })
@@ -501,7 +501,7 @@ export function ExperienceSection({ sectionRef }) {
               onClick={() =>
                 setLightbox({
                   type: 'image',
-                  src: '/assets/projects/blender-2d-reference.jpg',
+                  src: '/assets/projects/blender-2d-reference.webp',
                   title: 'Original 2D Artwork Reference',
                   meta: 'Source Illustration by Kerul · Recreated in 3D via Headless Blender',
                 })
@@ -509,7 +509,7 @@ export function ExperienceSection({ sectionRef }) {
               aria-label="Inspect original 2D reference artwork"
             >
               <img
-                src="/assets/projects/blender-2d-reference.jpg"
+                src="/assets/projects/blender-2d-reference.webp"
                 alt="Original 2D isometric building artwork by Kerul"
                 loading="lazy"
                 decoding="async"

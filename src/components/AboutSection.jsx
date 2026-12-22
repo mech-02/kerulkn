@@ -28,7 +28,7 @@ export function AboutSection({ sectionRef, progress = 0 }) {
           <div className="about-portrait-col">
             <div className="about-portrait-card">
               <HalftoneReveal
-                src="/assets/kai-cutout.png"
+                src="/assets/kai-cutout.webp"
                 alt="Portrait of Kai (Kerul) with interactive halftone reveal"
                 dotSize={7}
                 revealRadius={96}

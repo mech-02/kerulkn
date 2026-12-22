@@ -10,8 +10,8 @@ const CHECKPOINTS = [
     title: 'Where It Started',
     story:
       'Born in Lahad Datu—where I first fell in love with drawing cartoons and filling every sketchbook I could find.',
-    building: '/assets/buildings/building-1.png',
-    pose: '/assets/poses/pose-3.png',
+    building: '/assets/buildings/building-1.webp',
+    pose: '/assets/poses/pose-3.webp',
     alt: 'Lahad Datu shophouse sketch',
     xPct: 105 / 600,
     yPct: 115 / 420,
@@ -23,8 +23,8 @@ const CHECKPOINTS = [
     title: 'Science Stream',
     story:
       'Focused on the Science stream for SPM, building my analytical foundation while keeping my creative side active.',
-    building: '/assets/buildings/building-2.png',
-    pose: '/assets/poses/pose-2.png',
+    building: '/assets/buildings/building-2.webp',
+    pose: '/assets/poses/pose-2.webp',
     alt: 'High school building sketch',
     xPct: 490 / 600,
     yPct: 175 / 420,
@@ -36,8 +36,8 @@ const CHECKPOINTS = [
     title: 'Foundation in Science',
     story:
       'Started my Foundation in Science at UMS—focusing on mathematics and sharpening my critical problem-solving skills.',
-    building: '/assets/buildings/building-3.png',
-    pose: '/assets/poses/pose-5.png',
+    building: '/assets/buildings/building-3.webp',
+    pose: '/assets/poses/pose-5.webp',
     alt: 'Asasi UMS foundation building sketch',
     xPct: 110 / 600,
     yPct: 285 / 420,
@@ -49,8 +49,8 @@ const CHECKPOINTS = [
     title: 'Degree & Career',
     story:
       'Graduated with Honours in Mathematics Computer Graphics, funded my studies with part-time design work, and now work full-time as a Software Developer.',
-    building: '/assets/buildings/building-4.png',
-    pose: '/assets/poses/pose-1.png',
+    building: '/assets/buildings/building-4.webp',
+    pose: '/assets/poses/pose-1.webp',
     alt: 'UMS university hall sketch',
     xPct: 495 / 600,
     yPct: 355 / 420,
