@@ -1,50 +1,71 @@
 import { useEffect, useState } from 'react';
 
-const CLIENT_SITES = [
-  {
-    id: 'ostc5',
-    type: 'desktop',
-    role: 'CLIENT WEBSITE · HOSPITALITY',
-    badge: 'DESKTOP',
-    urlLabel: 'ostc5.com · Desktop Walkthrough',
-    title: 'OSTC5 — Hospitality Training & Consultancy',
-    summary:
-      'Business website built for hospitality consultant Senthil Ilangovan—highlighting 23 years of hotel, resort, and F&B training, partner trust logos, upcoming workshops, and direct WhatsApp enquiries.',
-    video: '/assets/clients/ostc5.mp4',
-    poster: '/assets/clients/ostc5-poster.webp',
-    tags: ['Web Design', 'Responsive', 'WhatsApp CTA', 'Client Build'],
-  },
+const DESKTOP_SITE = {
+  id: 'ostc5',
+  role: 'CLIENT WEBSITE · HOSPITALITY',
+  badge: 'DESKTOP',
+  urlLabel: 'ostc5.com · Desktop Walkthrough',
+  title: 'OSTC5 — Hospitality Training & Consultancy',
+  summary:
+    'Business website built for hospitality consultant Senthil Ilangovan—highlighting 23 years of hotel, resort, and F&B training, partner trust logos, upcoming workshops, and direct WhatsApp enquiries.',
+  video: '/assets/clients/ostc5.mp4',
+  poster: '/assets/clients/ostc5-poster.jpg',
+  tags: ['Web Design', 'Responsive', 'WhatsApp CTA', 'Client Build'],
+};
+
+const MOBILE_SITES = [
   {
     id: 'bilbo',
-    type: 'mobile',
     role: 'CLIENT WEBSITE · TRAVEL & TOURS',
     badge: 'MOBILE',
-    urlLabel: 'Mobile Experience · 9:19.5',
+    urlLabel: 'bilbotravel.com · Mobile Walkthrough',
     title: 'Bilbo — Travel & Tour Agency',
     summary:
-      'Mobile-first travel website built for browsing inbound Malaysia trips and outbound international tour packages—designed with clean destination cards, smooth scrolling, and one-tap WhatsApp enquiries.',
-    video: '/assets/clients/bilbo20.mp4',
-    poster: '/assets/clients/bilbo20-poster.webp',
+      'Mobile-first travel website built for browsing inbound Malaysia trips and outbound international tour packages with destination cards and WhatsApp booking.',
+    video: '/assets/clients/bilbo.mp4',
+    poster: '/assets/clients/bilbo-poster.jpg',
     tags: ['Mobile-First', 'Travel Website', 'UI/UX', 'WhatsApp Booking'],
   },
   {
     id: 'raja-sehari',
-    type: 'desktop',
     role: 'CLIENT WEBSITE · DIGITAL INVITATIONS',
-    badge: 'DESKTOP',
-    urlLabel: 'Raja Sehari · Jemputan Digital',
+    badge: 'MOBILE',
+    urlLabel: 'Raja Sehari · Mobile Walkthrough',
     title: 'Raja Sehari — Digital Wedding Invitations',
     summary:
-      'Interactive digital wedding invitation platform featuring exclusive floral theme collections, live screen demos with opening motion animations, Arabic prayer scripts, package selection, and RSVP forms.',
-    video: '/assets/clients/raja-motion.mp4',
-    poster: '/assets/clients/raja-motion-poster.webp',
-    tags: ['Web Platform', 'Motion UI', 'Live Demo', 'RSVP System'],
+      'Mobile-first digital wedding invitation platform featuring exclusive floral theme collections, live animated demos, Arabic prayer scripts, and RSVP forms.',
+    video: '/assets/clients/raja.mp4',
+    poster: '/assets/clients/raja-poster.jpg',
+    tags: ['Mobile-First', 'Motion UI', 'Live Demo', 'RSVP System'],
   },
 ];
 
+function PlayIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="client-btn-play-icon" aria-hidden="true">
+      <path fill="currentColor" d="M8 5v14l11-7z" />
+    </svg>
+  );
+}
+
+function ArrowUpRight() {
+  return (
+    <svg viewBox="0 0 24 24" className="arrow-icon" aria-hidden="true">
+      <path
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M7 17L17 7M9 7h8v8"
+      />
+    </svg>
+  );
+}
+
 /**
- * Client Websites showcase displaying real-world desktop and mobile client
- * website walkthrough videos with click-to-play and fullscreen lightbox.
+ * Client Websites showcase matching the reference layout:
+ * featured 16:9 desktop walkthrough on top, 2-column 9:16 mobile demos below.
  */
 export function ClientWebsitesSection({ sectionRef }) {
   const [playing, setPlaying] = useState({});
@@ -62,6 +83,17 @@ export function ClientWebsitesSection({ sectionRef }) {
   const startPlaying = (id) => {
     setPlaying((prev) => ({ ...prev, [id]: true }));
   };
+
+  const openFullscreen = (site) => {
+    setLightbox({
+      src: site.video,
+      poster: site.poster,
+      title: site.title,
+      meta: site.urlLabel,
+    });
+  };
+
+  const desktopPlaying = Boolean(playing[DESKTOP_SITE.id]);
 
   return (
     <section
@@ -84,145 +116,153 @@ export function ClientWebsitesSection({ sectionRef }) {
           </p>
         </div>
 
-        <div className="clients-list">
-          {CLIENT_SITES.map((site) => {
-            const isPlaying = Boolean(playing[site.id]);
-            const isMobile = site.type === 'mobile';
-
-            return (
-              <article
-                key={site.id}
-                className={`client-card${isMobile ? ' is-mobile-showcase' : ''}`}
+        {/* Featured Desktop Showcase (OSTC5) */}
+        <article className="client-featured-row">
+          <div className="client-desktop-frame">
+            {desktopPlaying ? (
+              <video
+                src={DESKTOP_SITE.video}
+                poster={DESKTOP_SITE.poster}
+                controls
+                autoPlay
+                loop
+                playsInline
+              />
+            ) : (
+              <button
+                type="button"
+                className="client-media-cover"
+                onClick={() => startPlaying(DESKTOP_SITE.id)}
+                aria-label={`Play ${DESKTOP_SITE.title} walkthrough`}
               >
-                <div
-                  className={`client-media-pane${
-                    isMobile ? ' is-mobile-pane' : ''
-                  }`}
+                <img
+                  src={DESKTOP_SITE.poster}
+                  alt={`${DESKTOP_SITE.title} desktop preview`}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="client-play-overlay">
+                  <span className="client-play-circle is-yellow" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                      <path fill="currentColor" d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                  <span className="client-play-label">CLICK TO PLAY WALKTHROUGH</span>
+                </span>
+              </button>
+            )}
+          </div>
+
+          <div className="client-details">
+            <div className="client-meta-row">
+              <span className="client-role-tag">{DESKTOP_SITE.role}</span>
+              <span className="client-type-pill">{DESKTOP_SITE.badge}</span>
+            </div>
+            <h3>{DESKTOP_SITE.title}</h3>
+            <p>{DESKTOP_SITE.summary}</p>
+            <div className="client-chip-row">
+              {DESKTOP_SITE.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+            <div className="client-actions">
+              {!desktopPlaying && (
+                <button
+                  type="button"
+                  className="client-btn client-btn-blue"
+                  onClick={() => startPlaying(DESKTOP_SITE.id)}
                 >
-                  {isMobile ? (
-                    <div className="client-phone-shell">
-                      <div className="client-phone-screen">
-                        {isPlaying ? (
-                          <video
-                            src={site.video}
-                            poster={site.poster}
-                            controls
-                            autoPlay
-                            loop
-                            playsInline
-                          />
-                        ) : (
-                          <button
-                            type="button"
-                            className="exp-video-cover"
-                            onClick={() => startPlaying(site.id)}
-                            aria-label={`Play ${site.title} walkthrough`}
-                          >
-                            <img
-                              src={site.poster}
-                              alt={`${site.title} mobile website preview`}
-                              loading="lazy"
-                              decoding="async"
-                            />
-                            <span className="exp-play-overlay">
-                              <span className="exp-play-circle" aria-hidden="true">
-                                <svg viewBox="0 0 24 24">
-                                  <path fill="currentColor" d="M8 5v14l11-7z" />
-                                </svg>
-                              </span>
-                              <span className="exp-play-label">PLAY DEMO</span>
-                            </span>
-                          </button>
-                        )}
-                      </div>
-                    </div>
+                  <PlayIcon />
+                  Play Walkthrough
+                </button>
+              )}
+              <button
+                type="button"
+                className={
+                  desktopPlaying ? 'client-btn client-btn-blue' : 'client-btn'
+                }
+                onClick={() => openFullscreen(DESKTOP_SITE)}
+              >
+                Open Fullscreen
+                <ArrowUpRight />
+              </button>
+            </div>
+          </div>
+        </article>
+
+        {/* Two-Column Mobile Showcase (Bilbo + Raja Sehari) */}
+        <div className="client-mobile-grid">
+          {MOBILE_SITES.map((site) => {
+            const isPlaying = Boolean(playing[site.id]);
+            return (
+              <article key={site.id} className="client-mobile-card">
+                <div className="client-mobile-media">
+                  {isPlaying ? (
+                    <video
+                      src={site.video}
+                      poster={site.poster}
+                      controls
+                      autoPlay
+                      loop
+                      playsInline
+                    />
                   ) : (
-                    <div className="client-browser-shell">
-                      <div className="client-browser-bar" aria-hidden="true">
-                        <span className="client-dots">
-                          <i />
-                          <i />
-                          <i />
+                    <button
+                      type="button"
+                      className="client-media-cover"
+                      onClick={() => startPlaying(site.id)}
+                      aria-label={`Play ${site.title} demo`}
+                    >
+                      <img
+                        src={site.poster}
+                        alt={`${site.title} mobile preview`}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span className="client-play-overlay">
+                        <span className="client-play-circle is-blue" aria-hidden="true">
+                          <svg viewBox="0 0 24 24">
+                            <path fill="currentColor" d="M8 5v14l11-7z" />
+                          </svg>
                         </span>
-                        <span className="client-url">{site.urlLabel}</span>
-                      </div>
-                      <div className="client-browser-screen">
-                        {isPlaying ? (
-                          <video
-                            src={site.video}
-                            poster={site.poster}
-                            controls
-                            autoPlay
-                            loop
-                            playsInline
-                          />
-                        ) : (
-                          <button
-                            type="button"
-                            className="exp-video-cover"
-                            onClick={() => startPlaying(site.id)}
-                            aria-label={`Play ${site.title} walkthrough`}
-                          >
-                            <img
-                              src={site.poster}
-                              alt={`${site.title} desktop website preview`}
-                              loading="lazy"
-                              decoding="async"
-                            />
-                            <span className="exp-play-overlay">
-                              <span className="exp-play-circle" aria-hidden="true">
-                                <svg viewBox="0 0 24 24">
-                                  <path fill="currentColor" d="M8 5v14l11-7z" />
-                                </svg>
-                              </span>
-                              <span className="exp-play-label">
-                                CLICK TO PLAY WALKTHROUGH
-                              </span>
-                            </span>
-                          </button>
-                        )}
-                      </div>
-                    </div>
+                        <span className="client-play-label is-dark">PLAY DEMO</span>
+                      </span>
+                    </button>
                   )}
                 </div>
 
-                <div className="client-info">
-                  <div className="exp-card-top">
-                    <span className="exp-role">{site.role}</span>
-                    <span className="exp-badge">{site.badge}</span>
+                <div className="client-details">
+                  <div className="client-meta-row">
+                    <span className="client-role-tag">{site.role}</span>
+                    <span className="client-type-pill">{site.badge}</span>
                   </div>
                   <h3>{site.title}</h3>
                   <p>{site.summary}</p>
-                  <div className="exp-tags">
+                  <div className="client-chip-row">
                     {site.tags.map((tag) => (
                       <span key={tag}>{tag}</span>
                     ))}
                   </div>
-                  <div className="exp-featured-actions">
+                  <div className="client-actions">
                     {!isPlaying && (
                       <button
                         type="button"
-                        className="exp-btn exp-btn-primary"
+                        className="client-btn client-btn-blue"
                         onClick={() => startPlaying(site.id)}
                       >
+                        <PlayIcon />
                         Play Walkthrough
                       </button>
                     )}
                     <button
                       type="button"
                       className={
-                        isPlaying ? 'exp-btn exp-btn-primary' : 'exp-btn'
+                        isPlaying ? 'client-btn client-btn-blue' : 'client-btn'
                       }
-                      onClick={() =>
-                        setLightbox({
-                          src: site.video,
-                          poster: site.poster,
-                          title: site.title,
-                          meta: site.urlLabel,
-                        })
-                      }
+                      onClick={() => openFullscreen(site)}
                     >
                       Open Fullscreen
+                      <ArrowUpRight />
                     </button>
                   </div>
                 </div>
