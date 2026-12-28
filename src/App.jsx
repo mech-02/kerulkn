@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { BusinessCard } from './components/BusinessCard';
+import { ClientWebsitesSection } from './components/ClientWebsitesSection';
 import { DriftWallSection } from './components/DriftWallSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { JourneySection } from './components/JourneySection';
@@ -24,6 +25,7 @@ export default function App() {
   const artworkRef = useRef(null);
   const appsRef = useRef(null);
   const workRef = useRef(null);
+  const clientsRef = useRef(null);
   const storyRef = useRef(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeNav, setActiveNav] = useState('home');
@@ -57,8 +59,10 @@ export default function App() {
       const artTop = artworkRef.current?.getBoundingClientRect().top ?? Infinity;
       const appsTop = appsRef.current?.getBoundingClientRect().top ?? Infinity;
       const workTop = workRef.current?.getBoundingClientRect().top ?? Infinity;
+      const clientsTop = clientsRef.current?.getBoundingClientRect().top ?? Infinity;
       const storyTop = storyRef.current?.getBoundingClientRect().top ?? Infinity;
       if (storyTop <= window.innerHeight * 0.45) setActiveNav('story');
+      else if (clientsTop <= window.innerHeight * 0.45) setActiveNav('clients');
       else if (workTop <= window.innerHeight * 0.45) setActiveNav('work');
       else if (appsTop <= window.innerHeight * 0.45) setActiveNav('apps');
       else if (artTop <= window.innerHeight * 0.45) setActiveNav('artwork');
@@ -95,6 +99,10 @@ export default function App() {
     }
     if (id === 'work') {
       workRef.current?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    if (id === 'clients') {
+      clientsRef.current?.scrollIntoView({ behavior: 'smooth' });
       return;
     }
     if (id === 'story') {
@@ -200,6 +208,7 @@ export default function App() {
       <DriftWallSection sectionRef={artworkRef} />
       <MobileAppsSection sectionRef={appsRef} />
       <ExperienceSection sectionRef={workRef} />
+      <ClientWebsitesSection sectionRef={clientsRef} />
       <JourneySection sectionRef={storyRef} />
 
       <nav className="floating-nav" aria-label="Main navigation">
@@ -242,6 +251,14 @@ export default function App() {
           onClick={() => scrollToSection('work')}
         >
           Work
+        </button>
+        <button
+          type="button"
+          className={activeNav === 'clients' ? 'nav-home' : ''}
+          aria-current={activeNav === 'clients' ? 'page' : undefined}
+          onClick={() => scrollToSection('clients')}
+        >
+          Clients
         </button>
         <button
           type="button"

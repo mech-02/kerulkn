@@ -292,6 +292,36 @@ html{scroll-behavior:smooth}
 .exp-btn-primary{background:var(--blue);color:var(--paper)}
 .exp-btn .arrow-icon{width:14px;height:14px}
 
+/* Client Websites Section */
+.clients-section{position:relative;padding:96px 0 130px;background:var(--paper);color:var(--ink);border-top:3px solid var(--ink)}
+.clients-container{width:min(1260px,calc(100% - 96px));margin:0 auto;display:flex;flex-direction:column;gap:34px}
+.clients-header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.clients-pill{display:inline-block;padding:5px 11px;background:var(--blue);color:var(--paper);font:700 10px var(--mono);letter-spacing:1.2px;margin-bottom:12px}
+.clients-header h2{margin:0;font:900 clamp(2.2rem,5vw,3.9rem)/.96 var(--heading);letter-spacing:-.04em}
+.clients-accent{color:var(--blue)}
+.clients-sub{margin:0;max-width:44ch;font-size:15px;line-height:1.6;color:rgb(31 30 26 / .8)}
+.clients-list{display:flex;flex-direction:column;gap:32px}
+.client-card{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);overflow:hidden}
+.client-card.is-mobile-showcase{grid-template-columns:minmax(280px,.9fr) minmax(0,1.25fr)}
+.client-media-pane{background:#0b0e11;border-right:3px solid var(--ink);display:flex;flex-direction:column;justify-content:center}
+.client-media-pane.is-mobile-pane{padding:26px 24px;background:radial-gradient(#1f1e1a18 1.2px,transparent 1.2px) 0 0/16px 16px,#FFF4C2;align-items:center}
+.client-browser-shell{display:flex;flex-direction:column;width:100%;height:100%}
+.client-browser-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#171a20;border-bottom:2px solid var(--ink)}
+.client-dots{display:inline-flex;gap:6px}
+.client-dots i{width:10px;height:10px;border-radius:50%;background:rgb(255 255 255 / .28);display:block}
+.client-dots i:first-child{background:#ff5f57}
+.client-dots i:nth-child(2){background:#febc2e}
+.client-dots i:nth-child(3){background:#28c840}
+.client-url{font:700 10.5px var(--mono);color:rgb(255 255 255 / .72);letter-spacing:.4px}
+.client-browser-screen{position:relative;aspect-ratio:16/9;width:100%;background:#0b0e11;overflow:hidden}
+.client-browser-screen video{width:100%;height:100%;object-fit:contain;display:block;background:#0b0e11}
+.client-phone-shell{width:min(270px,100%);padding:8px;background:var(--ink);border-radius:28px;box-shadow:7px 7px 0 var(--blue)}
+.client-phone-screen{position:relative;aspect-ratio:540/1168;width:100%;background:#0b0e11;border-radius:20px;overflow:hidden}
+.client-phone-screen video{width:100%;height:100%;object-fit:contain;display:block;background:#0b0e11}
+.client-info{padding:28px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.client-info h3{margin:0;font:800 clamp(1.3rem,2.2vw,1.7rem)/1.18 var(--body);letter-spacing:-.02em}
+.client-info p{margin:0;font-size:15px;line-height:1.62;color:rgb(31 30 26 / .88)}
+
 .physics-wrap{background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink);overflow:hidden}
 .physics-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 18px;border-bottom:2.5px solid var(--ink);background:var(--blue);color:var(--paper);font:700 11px var(--mono);letter-spacing:.6px}
 .physics-head small{opacity:.88;font-size:10px}
@@ -306,9 +336,13 @@ html{scroll-behavior:smooth}
   .exp-card{flex:0 0 82vw;max-width:340px;padding:20px}
   .exp-card h3{font-size:19px}
   .exp-card p{font-size:13.5px}
-  .exp-steam-block,.exp-video-block{grid-template-columns:1fr}
-  .exp-steam-gallery,.exp-video-stage{border-right:0;border-bottom:3px solid var(--ink)}
-  .exp-steam-info,.exp-video-body{padding:18px 20px 20px}
+  .exp-steam-block,.exp-video-block,.client-card,.client-card.is-mobile-showcase{grid-template-columns:1fr}
+  .exp-steam-gallery,.exp-video-stage,.client-media-pane{border-right:0;border-bottom:3px solid var(--ink)}
+  .exp-steam-info,.exp-video-body,.client-info{padding:18px 20px 20px}
+  .clients-section{padding:72px 0 110px}
+  .clients-container{width:calc(100% - 40px);gap:24px}
+  .client-info p{font-size:13.5px}
+  .client-phone-shell{width:min(230px,72vw)}
   .exp-play-circle{width:60px;height:60px}
   .exp-play-circle svg{width:26px;height:26px}
   .exp-showcase-block p{font-size:13.5px}
