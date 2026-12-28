@@ -2,6 +2,7 @@
 node_modules/
 dist/
 promo-video/
+keynote-showcase/
 work/
 style.css
 .env
