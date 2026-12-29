@@ -9,20 +9,28 @@
 
   function createSoundFX() {
     const AudioCtx = global.AudioContext || global.webkitAudioContext;
+    const isTouchDevice =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(pointer: coarse)").matches;
     let ctx = null;
+    let masterGain = null;
     let noiseBuf = null;
     let enabled = true;
     let unlocked = false;
+    let primed = false;
     let lastBitTick = 0;
     let lastHoverTick = 0;
 
-    function ensureContext() {
-      if (!enabled || !AudioCtx || !unlocked) return null;
-      if (!ctx) return null;
-      if (ctx.state === "suspended") {
-        ctx.resume().catch(() => {});
+    function initNodes() {
+      if (!ctx) return;
+      if (!masterGain) {
+        masterGain = ctx.createGain();
+        // Slight boost on mobile speakers so tactile SFX stay crisp & audible
+        masterGain.gain.value = isTouchDevice ? 1.55 : 1.0;
+        masterGain.connect(ctx.destination);
       }
-      if (!noiseBuf && ctx) {
+      if (!noiseBuf) {
         const len = Math.floor(ctx.sampleRate * 0.4);
         noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
         const data = noiseBuf.getChannelData(0);
@@ -30,11 +38,19 @@
           data[i] = Math.random() * 2 - 1;
         }
       }
-      return ctx.state === "running" ? ctx : null;
     }
 
     function unlock() {
       if (!AudioCtx) return;
+      // iOS 17+ Safari: allow Web Audio playback even when the iPhone side Ring/Silent switch is on mute
+      try {
+        if (navigator.audioSession && navigator.audioSession.type !== "playback") {
+          navigator.audioSession.type = "playback";
+        }
+      } catch {
+        // Ignore on browsers without AudioSession API
+      }
+
       if (!ctx) {
         try {
           ctx = new AudioCtx();
@@ -42,15 +58,43 @@
           return;
         }
       }
+
+      initNodes();
       unlocked = true;
-      if (ctx.state === "suspended") {
+
+      if (ctx.state === "suspended" || ctx.state === "interrupted") {
         ctx.resume().catch(() => {});
+      }
+
+      // Prime iOS Safari Web Audio hardware channel with a silent 1-sample buffer inside user gesture
+      if (!primed && ctx) {
+        primed = true;
+        try {
+          const silent = ctx.createBuffer(1, 1, 22050);
+          const src = ctx.createBufferSource();
+          src.buffer = silent;
+          src.connect(ctx.destination);
+          src.start(0);
+        } catch {
+          // Safe ignore
+        }
       }
     }
 
-    // Unlock cleanly on the first user gesture anywhere on the page
-    ["pointerdown", "keydown", "click", "touchstart"].forEach((evt) => {
-      window.addEventListener(evt, unlock, { passive: true });
+    function ensureContext() {
+      if (!enabled || !AudioCtx || !unlocked) return null;
+      if (!ctx) return null;
+      initNodes();
+      if (ctx.state === "suspended" || ctx.state === "interrupted") {
+        ctx.resume().catch(() => {});
+      }
+      // Allow scheduling immediately once unlocked (iOS resumes async right inside the tap gesture)
+      return ctx.state === "closed" ? null : ctx;
+    }
+
+    // Unlock in capture phase so AudioContext is already live BEFORE any button click handler plays SFX
+    ["touchstart", "touchend", "pointerdown", "click", "keydown"].forEach((evt) => {
+      window.addEventListener(evt, unlock, { capture: true, passive: true });
     });
 
     function tone(c, {
@@ -82,7 +126,7 @@
 
       osc.connect(flt);
       flt.connect(amp);
-      amp.connect(c.destination);
+      amp.connect(masterGain || c.destination);
 
       osc.start(t0);
       osc.stop(t0 + dur + 0.02);
@@ -106,7 +150,7 @@
 
       src.connect(flt);
       flt.connect(amp);
-      amp.connect(c.destination);
+      amp.connect(masterGain || c.destination);
 
       src.start(t0, Math.random() * 0.15, dur + 0.02);
     }
