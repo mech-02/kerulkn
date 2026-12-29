@@ -3547,13 +3547,13 @@ body.is-midnight-active .menu-island-frame {
   }
 
   .hero {
-    padding: 78px 28px 54px;
-    align-items: flex-start;
+    padding: 62px 24px 24px;
+    align-items: center;
   }
 
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 12px;
   }
 
   .hero-copy {
@@ -3566,26 +3566,30 @@ body.is-midnight-active .menu-island-frame {
   }
 
   .kai-stage {
-    width: min(82vw, 340px);
+    width: min(72vw, 33svh, 290px);
   }
 
   .hero-dialogue {
-    gap: 8px;
+    gap: 5px;
   }
 
   .hero-actions {
-    margin-top: 18px;
-    gap: 11px;
+    margin-top: 14px;
+    gap: 9px;
+  }
+
+  .pixel-btn {
+    padding: 8px 18px;
+    font-size: 0.96rem;
   }
 
   .hero-location {
-    margin-top: 20px;
+    margin-top: 14px;
+    font-size: 0.82rem;
   }
 
   .scroll-cue {
-    left: 24px;
-    right: auto;
-    bottom: 22px;
+    display: none;
   }
 }
 
