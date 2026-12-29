@@ -57,6 +57,7 @@
     const slides = Array.from(trailerEl.querySelectorAll(".trailer-slide"));
     const chapterBtns = chaptersEl ? Array.from(chaptersEl.querySelectorAll(".trailer-chap")) : [];
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobileViewport = () => window.matchMedia("(max-width: 980px)").matches;
 
     let currentScene = 0;
     let isPlayingLive = false;
@@ -65,7 +66,8 @@
     let autoTimer = 0;
 
     function armIframe() {
-      if (iframeArmed) return;
+      // Do not load or run Midnight Terminal iframe on mobile viewports
+      if (iframeArmed || isMobileViewport()) return;
       iframeArmed = true;
       iframeEl.src = GAME_URL;
     }
@@ -107,6 +109,7 @@
     }
 
     function enterLiveMode() {
+      if (isMobileViewport()) return;
       armIframe();
       isPlayingLive = true;
       stopAutoCycle();

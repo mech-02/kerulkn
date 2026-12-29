@@ -1678,6 +1678,10 @@ body.is-midnight-active .menu-island-frame {
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
 }
 
+.terminal-mobile-notice {
+  display: none;
+}
+
 /* Bottom Trailer Lore Subtitle Strip */
 .trailer-caption-bar {
   position: absolute;
@@ -3418,15 +3422,50 @@ body.is-midnight-active .menu-island-frame {
     width: 100%;
   }
 
-  .terminal-play-btn {
-    padding: 9px 14px;
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
+  .terminal-play-btn,
+  .trailer-cta-hint,
+  #terminal-mode-toggle {
+    display: none;
   }
 
-  .trailer-cta-hint {
-    font-size: 0.56rem;
-    letter-spacing: 0.07em;
+  .terminal-trailer {
+    cursor: default;
+  }
+
+  .terminal-mobile-notice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    max-width: 290px;
+    padding: 11px 14px;
+    background: rgba(5, 10, 15, 0.88);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(188, 242, 255, 0.34);
+    border-radius: 3px;
+    text-align: center;
+  }
+
+  .terminal-mobile-badge {
+    padding: 2px 8px;
+    background: rgba(229, 67, 75, 0.20);
+    border: 1px solid rgba(229, 67, 75, 0.52);
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.60rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: #ff8a90;
+    text-transform: uppercase;
+  }
+
+  .terminal-mobile-msg {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    line-height: 1.5;
+    letter-spacing: 0.03em;
+    color: #d6ebf2;
   }
 
   .trailer-caption-bar {
@@ -3533,13 +3572,13 @@ body.is-midnight-active .menu-island-frame {
   }
 
   .kai-float-sprite-wrap {
-    width: 74px;
-    height: 74px;
+    width: 60px;
+    height: 60px;
   }
 
   .kai-float-shadow {
-    right: 12px;
-    width: 50px;
+    right: 10px;
+    width: 40px;
   }
 
   .kai-float-pill {
@@ -3547,13 +3586,13 @@ body.is-midnight-active .menu-island-frame {
   }
 
   .hero {
-    padding: 62px 24px 24px;
+    padding: 58px 20px 22px;
     align-items: center;
   }
 
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: 10px;
   }
 
   .hero-copy {
@@ -3566,26 +3605,48 @@ body.is-midnight-active .menu-island-frame {
   }
 
   .kai-stage {
-    width: min(72vw, 33svh, 290px);
+    width: min(56vw, 27svh, 215px);
+  }
+
+  .kai-ground-shadow {
+    height: 14px;
+    margin: -6px auto 0;
   }
 
   .hero-dialogue {
-    gap: 5px;
+    gap: 3px;
+  }
+
+  .dialogue-intro,
+  .dialogue-tagline,
+  .dialogue-opt-1,
+  .dialogue-opt-2 {
+    font-size: clamp(0.92rem, 3.8vw, 1.1rem);
+  }
+
+  .dialogue-question {
+    font-size: clamp(1.5rem, 6.4vw, 1.95rem);
+    margin: 2px 0;
   }
 
   .hero-actions {
-    margin-top: 14px;
-    gap: 9px;
+    margin-top: 12px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .pixel-btn {
-    padding: 8px 18px;
-    font-size: 0.96rem;
+    min-width: 0;
+    padding: 8px 13px;
+    font-size: 0.86rem;
   }
 
   .hero-location {
-    margin-top: 14px;
-    font-size: 0.82rem;
+    margin-top: 12px;
+    padding-right: 68px;
+    font-size: 0.78rem;
+    line-height: 1.4;
   }
 
   .scroll-cue {
