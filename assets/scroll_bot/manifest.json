@@ -1,0 +1,361 @@
+{
+  "totalFrames": 240,
+  "count": 88,
+  "width": 560,
+  "height": 560,
+  "basePath": "assets/scroll_bot/",
+  "frames": [
+    {
+      "frame": 1,
+      "file": "frame_001.webp"
+    },
+    {
+      "frame": 4,
+      "file": "frame_004.webp"
+    },
+    {
+      "frame": 7,
+      "file": "frame_007.webp"
+    },
+    {
+      "frame": 10,
+      "file": "frame_010.webp"
+    },
+    {
+      "frame": 13,
+      "file": "frame_013.webp"
+    },
+    {
+      "frame": 16,
+      "file": "frame_016.webp"
+    },
+    {
+      "frame": 18,
+      "file": "frame_018.webp"
+    },
+    {
+      "frame": 19,
+      "file": "frame_019.webp"
+    },
+    {
+      "frame": 22,
+      "file": "frame_022.webp"
+    },
+    {
+      "frame": 25,
+      "file": "frame_025.webp"
+    },
+    {
+      "frame": 28,
+      "file": "frame_028.webp"
+    },
+    {
+      "frame": 31,
+      "file": "frame_031.webp"
+    },
+    {
+      "frame": 34,
+      "file": "frame_034.webp"
+    },
+    {
+      "frame": 37,
+      "file": "frame_037.webp"
+    },
+    {
+      "frame": 40,
+      "file": "frame_040.webp"
+    },
+    {
+      "frame": 43,
+      "file": "frame_043.webp"
+    },
+    {
+      "frame": 46,
+      "file": "frame_046.webp"
+    },
+    {
+      "frame": 48,
+      "file": "frame_048.webp"
+    },
+    {
+      "frame": 49,
+      "file": "frame_049.webp"
+    },
+    {
+      "frame": 52,
+      "file": "frame_052.webp"
+    },
+    {
+      "frame": 55,
+      "file": "frame_055.webp"
+    },
+    {
+      "frame": 58,
+      "file": "frame_058.webp"
+    },
+    {
+      "frame": 61,
+      "file": "frame_061.webp"
+    },
+    {
+      "frame": 64,
+      "file": "frame_064.webp"
+    },
+    {
+      "frame": 67,
+      "file": "frame_067.webp"
+    },
+    {
+      "frame": 70,
+      "file": "frame_070.webp"
+    },
+    {
+      "frame": 73,
+      "file": "frame_073.webp"
+    },
+    {
+      "frame": 76,
+      "file": "frame_076.webp"
+    },
+    {
+      "frame": 78,
+      "file": "frame_078.webp"
+    },
+    {
+      "frame": 79,
+      "file": "frame_079.webp"
+    },
+    {
+      "frame": 82,
+      "file": "frame_082.webp"
+    },
+    {
+      "frame": 85,
+      "file": "frame_085.webp"
+    },
+    {
+      "frame": 88,
+      "file": "frame_088.webp"
+    },
+    {
+      "frame": 91,
+      "file": "frame_091.webp"
+    },
+    {
+      "frame": 94,
+      "file": "frame_094.webp"
+    },
+    {
+      "frame": 97,
+      "file": "frame_097.webp"
+    },
+    {
+      "frame": 100,
+      "file": "frame_100.webp"
+    },
+    {
+      "frame": 103,
+      "file": "frame_103.webp"
+    },
+    {
+      "frame": 106,
+      "file": "frame_106.webp"
+    },
+    {
+      "frame": 108,
+      "file": "frame_108.webp"
+    },
+    {
+      "frame": 109,
+      "file": "frame_109.webp"
+    },
+    {
+      "frame": 112,
+      "file": "frame_112.webp"
+    },
+    {
+      "frame": 115,
+      "file": "frame_115.webp"
+    },
+    {
+      "frame": 118,
+      "file": "frame_118.webp"
+    },
+    {
+      "frame": 121,
+      "file": "frame_121.webp"
+    },
+    {
+      "frame": 124,
+      "file": "frame_124.webp"
+    },
+    {
+      "frame": 127,
+      "file": "frame_127.webp"
+    },
+    {
+      "frame": 130,
+      "file": "frame_130.webp"
+    },
+    {
+      "frame": 133,
+      "file": "frame_133.webp"
+    },
+    {
+      "frame": 136,
+      "file": "frame_136.webp"
+    },
+    {
+      "frame": 138,
+      "file": "frame_138.webp"
+    },
+    {
+      "frame": 139,
+      "file": "frame_139.webp"
+    },
+    {
+      "frame": 142,
+      "file": "frame_142.webp"
+    },
+    {
+      "frame": 145,
+      "file": "frame_145.webp"
+    },
+    {
+      "frame": 148,
+      "file": "frame_148.webp"
+    },
+    {
+      "frame": 151,
+      "file": "frame_151.webp"
+    },
+    {
+      "frame": 154,
+      "file": "frame_154.webp"
+    },
+    {
+      "frame": 157,
+      "file": "frame_157.webp"
+    },
+    {
+      "frame": 160,
+      "file": "frame_160.webp"
+    },
+    {
+      "frame": 163,
+      "file": "frame_163.webp"
+    },
+    {
+      "frame": 165,
+      "file": "frame_165.webp"
+    },
+    {
+      "frame": 166,
+      "file": "frame_166.webp"
+    },
+    {
+      "frame": 169,
+      "file": "frame_169.webp"
+    },
+    {
+      "frame": 172,
+      "file": "frame_172.webp"
+    },
+    {
+      "frame": 175,
+      "file": "frame_175.webp"
+    },
+    {
+      "frame": 178,
+      "file": "frame_178.webp"
+    },
+    {
+      "frame": 181,
+      "file": "frame_181.webp"
+    },
+    {
+      "frame": 184,
+      "file": "frame_184.webp"
+    },
+    {
+      "frame": 187,
+      "file": "frame_187.webp"
+    },
+    {
+      "frame": 190,
+      "file": "frame_190.webp"
+    },
+    {
+      "frame": 193,
+      "file": "frame_193.webp"
+    },
+    {
+      "frame": 195,
+      "file": "frame_195.webp"
+    },
+    {
+      "frame": 196,
+      "file": "frame_196.webp"
+    },
+    {
+      "frame": 199,
+      "file": "frame_199.webp"
+    },
+    {
+      "frame": 202,
+      "file": "frame_202.webp"
+    },
+    {
+      "frame": 205,
+      "file": "frame_205.webp"
+    },
+    {
+      "frame": 208,
+      "file": "frame_208.webp"
+    },
+    {
+      "frame": 211,
+      "file": "frame_211.webp"
+    },
+    {
+      "frame": 214,
+      "file": "frame_214.webp"
+    },
+    {
+      "frame": 217,
+      "file": "frame_217.webp"
+    },
+    {
+      "frame": 220,
+      "file": "frame_220.webp"
+    },
+    {
+      "frame": 223,
+      "file": "frame_223.webp"
+    },
+    {
+      "frame": 226,
+      "file": "frame_226.webp"
+    },
+    {
+      "frame": 229,
+      "file": "frame_229.webp"
+    },
+    {
+      "frame": 232,
+      "file": "frame_232.webp"
+    },
+    {
+      "frame": 235,
+      "file": "frame_235.webp"
+    },
+    {
+      "frame": 238,
+      "file": "frame_238.webp"
+    },
+    {
+      "frame": 240,
+      "file": "frame_240.webp"
+    }
+  ]
+}
